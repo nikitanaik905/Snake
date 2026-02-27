@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Android Game</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: white;
+            text-align: center;
+        }
+        .container {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        input, button {
+            padding: 10px;
+            font-size: 18px;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🎮 Number Guessing Game</h2>
+    <p id="player">Player 1 Turn</p>
+    <p>Guess a number between 1 and 100</p>
+
+    <input type="number" id="guess" placeholder="Enter guess">
+    <button onclick="checkGuess()">Guess</button>
+
+    <p id="message"></p>
+    <p id="score">Player 1: 0 | Player 2: 0</p>
+</div>
+
+<script>
+    let number = Math.floor(Math.random() * 100) + 1;
+    let currentPlayer = 1;
+    let scores = {1: 0, 2: 0};
+    let attempts = 0;
+
+    function playSound() {
+        let audio = new Audio('https://www.fesliyanstudios.com/play-mp3/4387');
+        audio.play();
+    }
+
+    function checkGuess() {
+        let userGuess = document.getElementById("guess").value;
+        attempts++;
+
+        if (userGuess == number) {
+            document.getElementById("message").innerHTML = "🎉 Correct!";
+            scores[currentPlayer]++;
+
+            playSound();
+
+            document.getElementById("score").innerHTML =
+                "Player 1: " + scores[1] + " | Player 2: " + scores[2];
+
+            number = Math.floor(Math.random() * 100) + 1;
+            attempts = 0;
+        } else if (userGuess < number) {
+            document.getElementById("message").innerHTML = "📉 Too low!";
+        } else {
+            document.getElementById("message").innerHTML = "📈 Too high!";
+        }
+
+        // Switch player
+        currentPlayer = currentPlayer === 1 ? 2 : 1;
+        document.getElementById("player").innerHTML =
+            "Player " + currentPlayer + " Turn";
+    }
+</script>
+
+</body>
+</html>
